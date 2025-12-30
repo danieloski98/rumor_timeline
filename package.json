@@ -4,13 +4,13 @@
   "description": "Time tracker for rumor events",
   "main": "dist/main.js",
   "scripts": {
-    "dev": "tsx watch main.ts",
-    "dev:worker": "tsx watch worker.ts",
-    "dev:all": "concurrently -k -n server,worker -c blue,magenta \"npm run dev\" \"npm run dev:worker\"",
-    "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js",
-    "start:worker": "node dist/worker.js",
-    "start:all": "concurrently -k -n server,worker -c blue,magenta \"npm run start\" \"npm run start:worker\"",
+    "dev": "node init && tsx watch main.ts",
+    "dev:worker": "node init && tsx watch worker.ts",
+    "dev:all": "node init && concurrently -k -n server,worker -c blue,magenta \"npm run dev\" \"npm run dev:worker\"",
+    "build": "node init && tsc -p tsconfig.json",
+    "start": "node init && node dist/main.js",
+    "start:worker": "node init && tsx watch worker.ts",
+    "start:all": "node init && concurrently -k -n server,worker -c blue,magenta \"npm run start\" \"npm run start:worker\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "clean": "rm -rf dist",
     "test": "echo \"No tests configured\" && exit 0"
@@ -25,7 +25,8 @@
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "helmet": "^8.1.0",
-    "morgan": "^1.10.1"
+    "morgan": "^1.10.1",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/body-parser": "^1.19.5",
